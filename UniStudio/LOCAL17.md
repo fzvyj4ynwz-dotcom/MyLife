@@ -1,0 +1,2 @@
+# UniStudio 17.0 — Local Edition
+No cloud sync or remote tutor. Existing data stores are preserved. SQLite mirrors main committed state into IndexedDB; separate PDFs, books and audio remain in original IndexedDB. GitHub provides code updates only. Optional document tools may require initial CDN downloads. Persistent storage is optional and not guaranteed. Export backups separately. Browser storage is not encrypted by the app. Welcome shown on every fresh load. Requires installed-device testing.
