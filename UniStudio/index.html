@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f5fb">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; form-action 'none'; object-src 'none'; base-uri 'self'">
-  <meta name="unistudio-build" content="17.7">
+  <meta name="unistudio-build" content="17.8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="UniStudio">
@@ -1685,7 +1685,7 @@ const home=RENDERS.home;RENDERS.home=()=>'<section class="c13-card"><small>UNIST
     if(k==='recent')body=p.recent.some(x=>RENDERS[x])?'<div class="x15-links">'+p.recent.filter(x=>RENDERS[x]).map(x=>go(x)).join('')+'</div>':'<p>Gli strumenti che apri appariranno qui.</p>';
     return '<section class="x15-widget '+(p.wide.includes(k)?'x15-wide':'')+'" data-x15-widget="'+k+'"><div class="x15-widget-head"><span class="x15-symbol">'+icon(symbols[k])+'</span><h3>'+labels[k]+'</h3></div>'+body+'</section>';
   }
-  RENDERS.home=()=>'<section class="x15-hero x151-hero"><div class="x151-welcome"><h2>'+esc(greeting())+'</h2><p>'+esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))+'</p></div><div class="x15-hero-actions">'+button('configure','Personalizza Home')+'</div></section><div class="x151-section-title"><h3>La tua giornata</h3><small>UNISTUDIO 17.7 · LOCAL EDITION</small></div><div class="x15-grid x151-grid '+(p.order.join(',')===defs.order.join(',')&&p.wide.join(',')===defs.wide.join(',')&&!p.hidden.length?'x151-default':'')+'">'+p.order.filter(k=>!p.hidden.includes(k)).map(widget).join('')+'</div>';
+  RENDERS.home=()=>'<section class="x15-hero x151-hero"><div class="x151-welcome"><h2>'+esc(greeting())+'</h2><p>'+esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))+'</p></div><div class="x15-hero-actions">'+button('configure','Personalizza Home')+'</div></section><div class="x151-section-title"><h3>La tua giornata</h3><small>UNISTUDIO 17.8 · LOCAL EDITION</small></div><div class="x15-grid x151-grid '+(p.order.join(',')===defs.order.join(',')&&p.wide.join(',')===defs.wide.join(',')&&!p.hidden.length?'x151-default':'')+'">'+p.order.filter(k=>!p.hidden.includes(k)).map(widget).join('')+'</div>';
   // Home now has one renderer; obsolete dashboard remains in source only for compatibility.
   function settings(){return '<section class="setting-card x15-settings"><div class="eyebrow">APPLE EXPERIENCE</div><h3>Aspetto e accessibilità</h3><p>Personalizza l’esperienza senza modificare i dati di studio.</p>'+[['motion','Animazioni'],['large','Testo più grande'],['contrast','Contrasto elevato'],['haptic','Feedback tattile (se supportato)']].map(([k,l])=>'<label><input type="checkbox" data-x15-pref="'+k+'" '+(p[k]?'checked':'')+'> '+l+'</label>').join('')+'<label>Superficie dei quaderni <select data-x15-pref="texture">'+[['paper','Carta delicata'],['clean','Bianca'],['warm','Carta avorio']].map(([k,l])=>'<option value="'+k+'" '+(p.texture===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+button('configure','Organizza widget Home')+'</section>'}
   const settings0=RENDERS.settings;RENDERS.settings=()=>settings()+settings0();
@@ -1749,7 +1749,7 @@ const home=RENDERS.home;RENDERS.home=()=>'<section class="c13-card"><small>UNIST
 })();
 </script>
 <script>
-(()=>{const key='unistudio-love-surprise-20261130';try{if(localStorage.getItem(key))return;}catch{return;}
+(()=>{const key='unistudio-love-surprise-20261130-repeat2';try{if(localStorage.getItem(key))return;}catch{return;}
 const d=document.createElement('dialog');d.setAttribute('aria-label','Ti amo, nanetta');d.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;box-sizing:border-box;background:radial-gradient(circle,#fff,#ffe4ed);color:#a83759;z-index:2147483647;text-align:center;font-family:-apple-system,BlinkMacSystemFont,sans-serif;';
 d.innerHTML='<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px"><div aria-hidden="true" style="font-size:76px;color:#000000">♥</div><h1 style="font-size:clamp(36px,8vw,88px);line-height:1.15;margin:0;color:#a83759">Ti amo, nanetta</h1><p style="font-size:20px;margin:0">Con tutto il mio cuore.</p><button style="border:0;border-radius:30px;background:#a83759;color:white;padding:14px 32px;font-size:17px">Continua</button></div>';
 document.body.append(d);d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('close',()=>d.remove());d.showModal();try{localStorage.setItem(key,'1')}catch{}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.firstElementChild.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:900,fill:'both'});d.querySelector('div div').animate([{transform:'scale(1)'},{transform:'scale(1.13)'},{transform:'scale(1)'}],{duration:1400,iterations:Infinity});}
