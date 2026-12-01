@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f5fb">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; form-action 'none'; object-src 'none'; base-uri 'self'">
-  <meta name="unistudio-build" content="20.0">
+  <meta name="unistudio-build" content="21.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="UniStudio">
@@ -1688,7 +1688,7 @@ const home=RENDERS.home;RENDERS.home=()=>'<section class="c13-card"><small>UNIST
     if(k==='recent')body=p.recent.some(x=>RENDERS[x])?'<div class="x15-links">'+p.recent.filter(x=>RENDERS[x]).map(x=>go(x)).join('')+'</div>':'<p>Gli strumenti che apri appariranno qui.</p>';
     return '<section class="x15-widget '+(p.wide.includes(k)?'x15-wide':'')+'" data-x15-widget="'+k+'"><div class="x15-widget-head"><span class="x15-symbol">'+icon(symbols[k])+'</span><h3>'+labels[k]+'</h3></div>'+body+'</section>';
   }
-  RENDERS.home=()=>'<section class="x15-hero x151-hero"><div class="x151-welcome"><h2>'+esc(greeting())+'</h2><p>'+esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))+'</p></div><div class="x15-hero-actions">'+button('configure','Personalizza Home')+'</div></section><div class="x151-section-title"><h3>La tua giornata</h3><small>UNISTUDIO 20.0 · LOCAL EDITION</small></div><div class="x15-grid x151-grid '+(p.order.join(',')===defs.order.join(',')&&p.wide.join(',')===defs.wide.join(',')&&!p.hidden.length?'x151-default':'')+'">'+p.order.filter(k=>!p.hidden.includes(k)).map(widget).join('')+'</div>';
+  RENDERS.home=()=>'<section class="x15-hero x151-hero"><div class="x151-welcome"><h2>'+esc(greeting())+'</h2><p>'+esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))+'</p></div><div class="x15-hero-actions">'+button('configure','Personalizza Home')+'</div></section><div class="x151-section-title"><h3>La tua giornata</h3><small>UNISTUDIO 21.0 · LOCAL EDITION</small></div><div class="x15-grid x151-grid '+(p.order.join(',')===defs.order.join(',')&&p.wide.join(',')===defs.wide.join(',')&&!p.hidden.length?'x151-default':'')+'">'+p.order.filter(k=>!p.hidden.includes(k)).map(widget).join('')+'</div>';
   // Home now has one renderer; obsolete dashboard remains in source only for compatibility.
   function settings(){return '<section class="setting-card x15-settings"><div class="eyebrow">APPLE EXPERIENCE</div><h3>Aspetto e accessibilità</h3><p>Personalizza l’esperienza senza modificare i dati di studio.</p>'+[['motion','Animazioni'],['large','Testo più grande'],['contrast','Contrasto elevato'],['haptic','Feedback tattile (se supportato)']].map(([k,l])=>'<label><input type="checkbox" data-x15-pref="'+k+'" '+(p[k]?'checked':'')+'> '+l+'</label>').join('')+'<label>Superficie dei quaderni <select data-x15-pref="texture">'+[['paper','Carta delicata'],['clean','Bianca'],['warm','Carta avorio']].map(([k,l])=>'<option value="'+k+'" '+(p.texture===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+button('configure','Organizza widget Home')+'</section>'}
   const settings0=RENDERS.settings;RENDERS.settings=()=>settings()+settings0();
@@ -1850,5 +1850,35 @@ html:not(.v3-theme-dark) .sidebar{background:#f3f2fa!important}
 #editor-dialog.u19-note #f-content{min-height:65dvh!important}
 @media(min-width:850px){#app .u20-library .u5-list{grid-template-columns:repeat(auto-fill,minmax(155px,205px))}}
 @media(max-width:500px){#app .u20-library .u5-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important}}
-</style></body>
+</style><style id="u21-workspace">
+.sidebar #nav{display:flex!important;flex-direction:column;gap:3px!important}
+.sidebar #nav .v9-nav-label{margin:12px 10px 4px!important}
+.sidebar #nav .u21-extra{display:none!important}
+.sidebar #nav.u21-expanded .u21-extra{display:flex!important}
+.sidebar #nav .u21-toggle{margin:8px 0;text-align:left;color:var(--accent);background:var(--u19-lilac);border:0;border-radius:12px;padding:12px;min-height:44px;font-weight:650}
+#app :is(.card,.setting-card,.u8-card,.i10-card,.m141-card,.c13-card,.x15-widget,.s16-note,.v9-tile,.u4-card,.u5-panel,.u12-hub){border-radius:16px!important}
+#app :is(.v9-tile,.x15-widget,.s16-task-tile,.m141-tiles>button,.u8-book){background:var(--u19-lilac)!important;color:var(--ink)!important}
+#app :is(.v9-tile,.x15-widget,.s16-task-tile,.m141-tiles>button,.u8-book):nth-child(5n+2){background:var(--u19-pink)!important}
+#app :is(.v9-tile,.x15-widget,.s16-task-tile,.m141-tiles>button,.u8-book):nth-child(5n+3){background:var(--u19-blue)!important}
+#app :is(.v9-tile,.x15-widget,.s16-task-tile,.m141-tiles>button,.u8-book):nth-child(5n+4){background:var(--u19-mint)!important}
+#app :is(.v9-tile,.x15-widget,.s16-task-tile,.m141-tiles>button,.u8-book):nth-child(5n+5){background:var(--u19-peach)!important}
+#app :is(.primary-btn,.light-btn,.plain-btn),#editor-dialog :is(.primary-btn,.plain-btn){min-height:44px;border-radius:11px!important;white-space:normal}
+#app :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea),#editor-dialog :is(input,select,textarea){font-size:16px;min-height:44px;border-radius:10px}
+#app :is(.u13-group button,.u13-toolbar button){min-width:40px;min-height:40px}
+#app :is(.u7-hero,.u5-hero,.s16-heading,.m141-head){color:var(--ink)!important;background:transparent!important;box-shadow:none!important;border:0!important}
+#app :is(.u7-hero,.u5-hero,.m141-head) p{color:var(--muted)!important}
+#app :is(.u7-hero,.u5-hero) small,#app .u5-hero .eyebrow{color:var(--muted)!important}
+#app .u20-library .u5-list{gap:20px!important}
+#app .u20-library .u20-cover{border-radius:9px!important}
+#app .u20-library .u20-cover:after{content:"";position:absolute;right:0;bottom:0;width:45%;height:34%;background:linear-gradient(135deg,transparent 50%,#ffffff32 50%);pointer-events:none}
+#app .u20-library .u20-new .u20-cover:after{display:none}
+#app .u13-editor.u7-full{border-radius:0!important}
+#app .u12-hub{padding:10px!important}
+#app .u12-hub h3{font-size:13px!important;margin:0 0 6px}
+#app .u12-hub button{font-size:13px!important}
+@media(max-width:600px){#app :is(.s16-task-tiles,.v9-shortcuts){grid-template-columns:repeat(2,minmax(0,1fr))!important}#app .u13-toolbar{justify-content:flex-start!important}}
+@media(prefers-reduced-motion:reduce){#app *, .sidebar *{animation:none!important;scroll-behavior:auto!important}}
+</style><script>
+(function(){function setup(){const nav=document.getElementById('nav');if(!nav||nav.querySelector('.u21-toggle'))return;const main=[['home','Panoramica'],['agenda','Agenda'],['day6','Planner'],['lessons','Orario lezioni'],['tasks','Promemoria'],['notebook5','Quaderni digitali'],['notes','Appunti'],['audio10','Registratore lezioni'],['library8','Scanner e libri'],['maps10','Mappe concettuali'],['ai','Tutor'],['focus','Pomodoro'],['archive10','Archivio']];const nodes=[...nav.children];const chosen=new Set();for(const [key,label] of main){const b=nodes.find(x=>x.dataset.page===key);if(!b)continue;chosen.add(b);const ico=b.querySelector('.nav-ico');if(ico)b.replaceChildren(ico,document.createTextNode(' '+label));nav.append(b)}const toggle=document.createElement('button');toggle.type='button';toggle.className='u21-toggle';toggle.textContent='Altri strumenti';toggle.setAttribute('aria-expanded','false');nav.append(toggle);for(const n of nodes){if(chosen.has(n))continue;n.classList.add('u21-extra');nav.append(n)}function expand(on){nav.classList.toggle('u21-expanded',on);toggle.textContent=on?'Mostra meno':'Altri strumenti';toggle.setAttribute('aria-expanded',String(on))}toggle.addEventListener('click',()=>expand(!nav.classList.contains('u21-expanded')));const obs=new MutationObserver(()=>{if(nav.querySelector('.u21-extra.active'))expand(true)});obs.observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup()})();
+</script></body>
 </html>
