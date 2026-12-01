@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f5fb">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; form-action 'none'; object-src 'none'; base-uri 'self'">
-  <meta name="unistudio-build" content="18.1">
+  <meta name="unistudio-build" content="19.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="UniStudio">
@@ -1688,7 +1688,7 @@ const home=RENDERS.home;RENDERS.home=()=>'<section class="c13-card"><small>UNIST
     if(k==='recent')body=p.recent.some(x=>RENDERS[x])?'<div class="x15-links">'+p.recent.filter(x=>RENDERS[x]).map(x=>go(x)).join('')+'</div>':'<p>Gli strumenti che apri appariranno qui.</p>';
     return '<section class="x15-widget '+(p.wide.includes(k)?'x15-wide':'')+'" data-x15-widget="'+k+'"><div class="x15-widget-head"><span class="x15-symbol">'+icon(symbols[k])+'</span><h3>'+labels[k]+'</h3></div>'+body+'</section>';
   }
-  RENDERS.home=()=>'<section class="x15-hero x151-hero"><div class="x151-welcome"><h2>'+esc(greeting())+'</h2><p>'+esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))+'</p></div><div class="x15-hero-actions">'+button('configure','Personalizza Home')+'</div></section><div class="x151-section-title"><h3>La tua giornata</h3><small>UNISTUDIO 18.1 · LOCAL EDITION</small></div><div class="x15-grid x151-grid '+(p.order.join(',')===defs.order.join(',')&&p.wide.join(',')===defs.wide.join(',')&&!p.hidden.length?'x151-default':'')+'">'+p.order.filter(k=>!p.hidden.includes(k)).map(widget).join('')+'</div>';
+  RENDERS.home=()=>'<section class="x15-hero x151-hero"><div class="x151-welcome"><h2>'+esc(greeting())+'</h2><p>'+esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))+'</p></div><div class="x15-hero-actions">'+button('configure','Personalizza Home')+'</div></section><div class="x151-section-title"><h3>La tua giornata</h3><small>UNISTUDIO 19.0 · LOCAL EDITION</small></div><div class="x15-grid x151-grid '+(p.order.join(',')===defs.order.join(',')&&p.wide.join(',')===defs.wide.join(',')&&!p.hidden.length?'x151-default':'')+'">'+p.order.filter(k=>!p.hidden.includes(k)).map(widget).join('')+'</div>';
   // Home now has one renderer; obsolete dashboard remains in source only for compatibility.
   function settings(){return '<section class="setting-card x15-settings"><div class="eyebrow">APPLE EXPERIENCE</div><h3>Aspetto e accessibilità</h3><p>Personalizza l’esperienza senza modificare i dati di studio.</p>'+[['motion','Animazioni'],['large','Testo più grande'],['contrast','Contrasto elevato'],['haptic','Feedback tattile (se supportato)']].map(([k,l])=>'<label><input type="checkbox" data-x15-pref="'+k+'" '+(p[k]?'checked':'')+'> '+l+'</label>').join('')+'<label>Superficie dei quaderni <select data-x15-pref="texture">'+[['paper','Carta delicata'],['clean','Bianca'],['warm','Carta avorio']].map(([k,l])=>'<option value="'+k+'" '+(p.texture===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+button('configure','Organizza widget Home')+'</section>'}
   const settings0=RENDERS.settings;RENDERS.settings=()=>settings()+settings0();
@@ -1739,6 +1739,12 @@ const home=RENDERS.home;RENDERS.home=()=>'<section class="c13-card"><small>UNIST
     const settings17=RENDERS.settings;RENDERS.settings=()=>archive.settings()+settings17();
     const render17=render;render=function(){render17();archive.status();archive.schedule()};
   }
+  // Full-page note editor; reuse existing storage and save pipeline.
+  const noteModal19=modal;
+  modal=function(kind,id){noteModal19(kind,id);const d=$('#editor-dialog');d.classList.toggle('u19-note',kind==='note'&&$('#editor-form').dataset.kind==='note');if(d.classList.contains('u19-note')){const f=$('#editor-form');const close=f.querySelector('[data-action="close-dialog"]');if(close)close.textContent='Chiudi e salva';const submit=f.querySelector('[type="submit"]');if(submit)submit.textContent='Salva e chiudi';}};
+  function closeNote19(e){const d=$('#editor-dialog'),f=$('#editor-form');if(!d.open||!d.classList.contains('u19-note'))return;const b=e.target?.closest?.('#close-dialog,[data-action="close-dialog"]');if(e.type!=='cancel'&&!b)return;e.preventDefault();e.stopImmediatePropagation();const title=f.querySelector('#f-title'),body=f.querySelector('#f-content');if(!title.value.trim()){if(!body.value.trim()&&!f.dataset.id){d.close();return}title.value='Appunto senza titolo'}f.requestSubmit();}
+  $('#editor-dialog').addEventListener('click',closeNote19,true);
+  $('#editor-dialog').addEventListener('cancel',closeNote19);
   const oldSettings171=RENDERS.settings;
   RENDERS.settings=()=>{const p=reminderPrefs171();const option=(v,selected,label)=>'<option value="'+v+'" '+(v===selected?'selected':'')+'>'+label+'</option>';return '<section class="setting-card"><div class="eyebrow">AVVISI INTELLIGENTI</div><h3>Centro notifiche</h3><p>Avvisi locali quando UniStudio è in primo piano. Per notifiche ad app chiusa importa il calendario con avvisi in Calendario Apple. Nessun server.</p><p>Permesso di sistema: '+(typeof Notification==='undefined'?'Non disponibile':Notification.permission==='granted'?'Consentito':Notification.permission==='denied'?'Negato':'Da richiedere')+'</p><div class="u171-reminder-options"><label>Riepilogo ogni<select id="u171-hours">'+[2,4,6,8].map(v=>option(v,p.hours,v+' ore')).join('')+'</select></label><label>Anticipo promemoria<select id="u171-lead">'+[5,15,30,60].map(v=>option(v,p.lead,v+' min')).join('')+'</select></label></div><p><label><input type="checkbox" id="u171-summary" '+(p.summary?'checked':'')+'> Riepilogo giornaliero e periodico</label></p><p><label><input type="checkbox" id="u171-quiet" '+(p.quiet?'checked':'')+'> Silenzio dalle 22 alle 8</label></p><div class="setting-actions"><button class="primary-btn" data-action="request-notification">Attiva / autorizza avvisi</button><button class="light-btn" data-u171-action="test">Prova notifica</button><button class="light-btn" data-u171-action="disable">Disattiva avvisi</button><button class="light-btn" data-action="export-ics">Esporta calendario con avvisi</button></div></section>'+oldSettings171()};
   document.addEventListener('change',e=>{if(!['u171-hours','u171-lead','u171-summary','u171-quiet'].includes(e.target.id))return;state.reminders171={...reminderPrefs171(),[e.target.id.slice(5)]:e.target.type==='checkbox'?e.target.checked:Number(e.target.value)};save();checkReminders()});
@@ -1792,5 +1798,24 @@ document.body.append(d);d.querySelector('button').addEventListener('click',()=>d
 #app .u13-editor.u7-full .u13-title input{width:100%;font-size:17px}
 @media(max-width:700px){#app .u13-editor.u7-full .u13-header .u13-title{flex-basis:auto}#app .u13-editor.u7-full .u13-header>.u13-group{flex-basis:100%;justify-content:center}#app .u13-editor.u7-full .u13-desk{padding:3px!important}}
 @media print{.u18-library-back{display:none!important}}
+</style><style id="u19-pastel">
+:root:not(.v3-theme-dark){--u19-lilac:#eee7ff;--u19-pink:#fce5ee;--u19-mint:#e0f3eb;--u19-blue:#e3efff;--u19-peach:#fff0df}
+:root.v3-theme-dark{--u19-lilac:#39314d;--u19-pink:#49323f;--u19-mint:#263f39;--u19-blue:#293c54;--u19-peach:#493b2d}
+.sidebar .nav-item .nav-ico{border-radius:11px!important;background:var(--u19-lilac);padding:5px;min-width:30px;text-align:center}
+.sidebar .nav-item:nth-of-type(5n+2) .nav-ico{background:var(--u19-pink)}
+.sidebar .nav-item:nth-of-type(5n+3) .nav-ico{background:var(--u19-mint)}
+.sidebar .nav-item:nth-of-type(5n+4) .nav-ico{background:var(--u19-blue)}
+.sidebar .nav-item:nth-of-type(5n+5) .nav-ico{background:var(--u19-peach)}
+#app :is(.x15-widget,.setting-card,.s16-note,.u5-panel,.u8-card,.i10-card,.m141-card,.c13-card,.card){border-radius:22px;box-shadow:0 5px 20px #3930500b}
+#app :is(.s16-heading,.m141-head,.u7-hero,.x151-welcome){border-radius:22px;padding:18px;background:linear-gradient(120deg,var(--u19-lilac),var(--u19-pink));color:var(--ink)}
+#app .s16-note:nth-child(4n+1){background:var(--u19-lilac)!important}#app .s16-note:nth-child(4n+2){background:var(--u19-pink)!important}#app .s16-note:nth-child(4n+3){background:var(--u19-mint)!important}#app .s16-note:nth-child(4n+4){background:var(--u19-blue)!important}
+#app .s16-note-open strong{font-size:19px!important}#app .s16-note-open p{font-size:15px!important;line-height:1.55}
+#app .u13-sticky{background:var(--card,#fff)!important}#app .u13-toolbar{background:var(--u19-lilac);border-radius:14px}#app .u13-desk{background:var(--u19-lilac)!important}
+#editor-dialog.u19-note{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;padding:0;background:var(--bg,#f6f5fb);color:var(--ink);overflow:auto}
+#editor-dialog.u19-note .dialog-inner{width:min(100%,1000px);margin:auto;padding: max(16px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));box-sizing:border-box}
+#editor-dialog.u19-note .form-grid{display:flex;flex-direction:column;gap:12px;background:var(--card,#fff);padding:clamp(16px,4vw,36px);border-radius:22px}
+#editor-dialog.u19-note #f-title{font-size:clamp(24px,4vw,34px)!important;font-weight:700}
+#editor-dialog.u19-note #f-content{width:100%;box-sizing:border-box;min-height:55dvh;font-size:21px!important;line-height:1.7;padding:12px;border:0;background:var(--card,#fff);color:var(--ink);resize:vertical}
+#editor-dialog.u19-note .dialog-actions{position:sticky;bottom:0;background:var(--bg,#f6f5fb);padding:12px 0}
 </style></body>
 </html>
