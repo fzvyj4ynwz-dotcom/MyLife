@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f5fb">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; form-action 'none'; object-src 'none'; base-uri 'self'">
-  <meta name="unistudio-build" content="19.0">
+  <meta name="unistudio-build" content="20.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="UniStudio">
@@ -728,7 +728,7 @@ const bridge13={};
    catch{state.notebooksV5=old;status('Non salvato: spazio esaurito. Esporta un backup e libera spazio.');toast('Spazio esaurito: modifica non salvata');return false;}
  }
  function change(patch,id=active,allPages=false){return persist(list().map(n=>{if(n.id!==id)return n;if(!allPages&&leaf>0&&Object.hasOwn(patch,'strokes')){const extraPages=[...(n.extraPages||[])];extraPages[leaf-1]=patch.strokes;patch={...patch,extraPages};delete patch.strokes;}return {...n,...patch,updated:Date.now()};}));}
- function items(){return list().filter(n=>n&&typeof n.id==='string'&&String(n.title+' '+n.body+' '+courseName(n.courseId)).toLowerCase().includes(filter.toLowerCase())).map(n=>'<button class="light-btn" data-u5="open" data-id="'+attr(n.id)+'" aria-current="'+(n.id===active)+'">'+(n.star?'★ ':'')+esc(n.title||'Senza titolo')+'<small style="display:block;opacity:.65">'+esc(courseName(n.courseId)||'Generale')+'</small></button>').join('')||'<p class="u5-muted">Nessun quaderno trovato.</p>';}
+ function items(){return list().filter(n=>n&&typeof n.id==='string'&&String(n.title+' '+n.body+' '+courseName(n.courseId)).toLowerCase().includes(filter.toLowerCase())).map((n,i)=>'<button class="u20-book" data-u5="open" data-id="'+attr(n.id)+'"><span class="u20-cover u20-cover-'+(i%5)+'"><strong>'+esc(n.title||'Senza titolo')+'</strong></span><small>'+((n.extraPages||[]).length+1)+' pagine</small></button>').join('')+'<button class="u20-book u20-new" data-u5="new"><span class="u20-cover"><strong>＋<br>Nuovo quaderno</strong></span></button>';}
  function option(k,l,v){return '<option value="'+k+'" '+(k===v?'selected':'')+'>'+l+'</option>';}
  function paperImages10(n){const clamp=(v,min,max)=>Math.max(min,Math.min(max,Number(v)||0));return (n.paperImages10||[]).filter(x=>x.leaf===leaf&&validImg(x.src)).map(x=>'<img alt="Immagine sul foglio" src="'+attr(x.src)+'" style="position:absolute;left:'+clamp(x.x,0,95)+'%;top:'+clamp(x.y,0,95)+'%;width:'+clamp(x.w,5,100)+'%;height:auto;pointer-events:none;z-index:0">').join('')}
 
@@ -796,7 +796,7 @@ const bridge13={};
    return '<section class="u5-panel u13-editor '+(full?'u7-full':'')+(fit14&&full?' u14-fit':'')+(quiet14?' u14-quiet':'')+'"><div class="u13-sticky">'+head+tools+'</div>'+panels+selection+note+sheet+'<footer class="u13-footer"><span id="u5-status" class="u5-muted" role="status">Le modifiche vengono salvate sul dispositivo.</span><span class="u5-muted">'+(penOnly?'Solo penna':'Penna, dito o mouse')+'</span></footer></section>';
  }
  TITLES.notebook5='Quaderni digitali';
- RENDERS.notebook5=()=>'<section class="u5-hero"><div class="eyebrow" style="color:#fff">UNISTUDIO 13 · PAPER STUDIO</div><h2>Quaderni digitali</h2><p>Scrivi, disegna e studia in uno spazio essenziale.</p></section><div class="u5-grid"><aside class="u5-panel"><button class="primary-btn" data-u5="new">＋ Nuovo quaderno</button><label class="u5-field">Cerca<input id="u5-filter" type="search" value="'+attr(filter)+'" placeholder="Titolo o materia"></label><div class="u5-list" id="u5-list">'+items()+'</div><p class="u5-muted">Usa Impostazioni → Backup per salvare anche i quaderni.</p></aside>'+editor(current())+'</div>';
+ RENDERS.notebook5=()=>'<section class="u5-hero"><div class="eyebrow" style="color:#fff">UNISTUDIO 13 · PAPER STUDIO</div><h2>Quaderni digitali</h2><p>Scrivi, disegna e studia in uno spazio essenziale.</p></section><div class="u5-grid u20-library"><aside class="u5-panel"><div class="u20-library-head"><div><h2>Quaderni digitali</h2><p>I tuoi quaderni, sempre con te.</p></div><button class="primary-btn" data-u5="new" aria-label="Nuovo quaderno">＋</button></div><label class="u5-field">Cerca<input id="u5-filter" type="search" value="'+attr(filter)+'" placeholder="Titolo o materia"></label><div class="u5-list" id="u5-list">'+items()+'</div><p class="u5-muted">Usa Impostazioni → Backup per salvare anche i quaderni.</p></aside>'+editor(current())+'</div>';
  const link='<button class="primary-btn" data-page="notebook5">✎ Quaderni digitali</button>';
  const oldNotes=RENDERS.notes;RENDERS.notes=()=>'<section class="u5-hero"><h2>Il tuo spazio per gli appunti</h2><p>Scrivi a mano, digita e aggiungi immagini nei quaderni digitali.</p>'+link+'</section>'+oldNotes();
  const oldHome=RENDERS.home;RENDERS.home=()=>oldHome()+'<section class="u5-hero" style="margin-top:16px"><h2>Paper Studio</h2><p>Apri i tuoi quaderni e continua a prendere appunti.</p>'+link+'</section>';
@@ -1688,7 +1688,7 @@ const home=RENDERS.home;RENDERS.home=()=>'<section class="c13-card"><small>UNIST
     if(k==='recent')body=p.recent.some(x=>RENDERS[x])?'<div class="x15-links">'+p.recent.filter(x=>RENDERS[x]).map(x=>go(x)).join('')+'</div>':'<p>Gli strumenti che apri appariranno qui.</p>';
     return '<section class="x15-widget '+(p.wide.includes(k)?'x15-wide':'')+'" data-x15-widget="'+k+'"><div class="x15-widget-head"><span class="x15-symbol">'+icon(symbols[k])+'</span><h3>'+labels[k]+'</h3></div>'+body+'</section>';
   }
-  RENDERS.home=()=>'<section class="x15-hero x151-hero"><div class="x151-welcome"><h2>'+esc(greeting())+'</h2><p>'+esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))+'</p></div><div class="x15-hero-actions">'+button('configure','Personalizza Home')+'</div></section><div class="x151-section-title"><h3>La tua giornata</h3><small>UNISTUDIO 19.0 · LOCAL EDITION</small></div><div class="x15-grid x151-grid '+(p.order.join(',')===defs.order.join(',')&&p.wide.join(',')===defs.wide.join(',')&&!p.hidden.length?'x151-default':'')+'">'+p.order.filter(k=>!p.hidden.includes(k)).map(widget).join('')+'</div>';
+  RENDERS.home=()=>'<section class="x15-hero x151-hero"><div class="x151-welcome"><h2>'+esc(greeting())+'</h2><p>'+esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))+'</p></div><div class="x15-hero-actions">'+button('configure','Personalizza Home')+'</div></section><div class="x151-section-title"><h3>La tua giornata</h3><small>UNISTUDIO 20.0 · LOCAL EDITION</small></div><div class="x15-grid x151-grid '+(p.order.join(',')===defs.order.join(',')&&p.wide.join(',')===defs.wide.join(',')&&!p.hidden.length?'x151-default':'')+'">'+p.order.filter(k=>!p.hidden.includes(k)).map(widget).join('')+'</div>';
   // Home now has one renderer; obsolete dashboard remains in source only for compatibility.
   function settings(){return '<section class="setting-card x15-settings"><div class="eyebrow">APPLE EXPERIENCE</div><h3>Aspetto e accessibilità</h3><p>Personalizza l’esperienza senza modificare i dati di studio.</p>'+[['motion','Animazioni'],['large','Testo più grande'],['contrast','Contrasto elevato'],['haptic','Feedback tattile (se supportato)']].map(([k,l])=>'<label><input type="checkbox" data-x15-pref="'+k+'" '+(p[k]?'checked':'')+'> '+l+'</label>').join('')+'<label>Superficie dei quaderni <select data-x15-pref="texture">'+[['paper','Carta delicata'],['clean','Bianca'],['warm','Carta avorio']].map(([k,l])=>'<option value="'+k+'" '+(p.texture===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+button('configure','Organizza widget Home')+'</section>'}
   const settings0=RENDERS.settings;RENDERS.settings=()=>settings()+settings0();
@@ -1817,5 +1817,38 @@ document.body.append(d);d.querySelector('button').addEventListener('click',()=>d
 #editor-dialog.u19-note #f-title{font-size:clamp(24px,4vw,34px)!important;font-weight:700}
 #editor-dialog.u19-note #f-content{width:100%;box-sizing:border-box;min-height:55dvh;font-size:21px!important;line-height:1.7;padding:12px;border:0;background:var(--card,#fff);color:var(--ink);resize:vertical}
 #editor-dialog.u19-note .dialog-actions{position:sticky;bottom:0;background:var(--bg,#f6f5fb);padding:12px 0}
+</style><style id="u20-rebuild">
+html:not(.v3-theme-dark){--bg:#f7f7fb;--card:#fff;--ink:#171721;--muted:#666779;--border:#e4e3ed}
+html:not(.v3-theme-dark) body,html:not(.v3-theme-dark) .workspace{background:#f7f7fb!important}
+html:not(.v3-theme-dark) .sidebar{background:#f3f2fa!important}
+.sidebar .nav-item{font-size:15px!important;font-weight:550!important;min-height:44px!important;border-radius:10px!important}
+.sidebar .nav-item .nav-ico{background:none!important;color:var(--ink)!important;padding:0!important}
+.sidebar .nav-item.active{background:var(--u19-lilac)!important;color:var(--accent)!important}
+.sidebar .nav-item.active .nav-ico{color:var(--accent)!important}
+.sidebar .brand{margin-bottom:20px!important}.sidebar .brand strong{font-size:22px!important}
+.workspace{padding-inline:clamp(16px,3vw,40px)!important}
+#app :is(.s16-heading,.m141-head,.u7-hero,.x151-welcome){background:transparent!important;box-shadow:none!important;border:0!important;padding:8px 0!important}
+#app :is(.s16-heading h2,.m141-head h2,.u7-hero h2,.x151-welcome h2){font-size:clamp(27px,3vw,38px)!important;font-weight:750!important;letter-spacing:-.04em}
+#app :is(.setting-card,.u8-card,.i10-card,.m141-card,.card,.x15-widget){border:1px solid var(--border)!important;border-radius:16px!important;box-shadow:0 3px 12px #24213c09!important}
+#app .u20-library{display:block!important}
+#app .u20-library>aside{width:100%!important;max-width:none!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#app .u20-library:not(:has(.u7-full))>.u13-editor,#app .u20-library>.u13-empty,#app .u20-library .s16-library-title{display:none!important}
+#app .u20-library-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 22px}
+#app .u20-library-head h2{font-size:32px;margin:0;letter-spacing:-.04em}#app .u20-library-head p{margin:5px 0;color:var(--muted)}
+#app .u20-library .u5-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:22px!important;max-height:none!important;overflow:visible!important;margin:20px 0}
+#app .u20-book{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:left;background:none;border:0;padding:0;color:var(--ink);min-width:0}
+#app .u20-cover{position:relative;display:flex;align-items:center;justify-content:center;text-align:left;aspect-ratio: .74;padding:22px 15px 22px 25px;border:1px solid #8277a326;border-radius:10px;box-shadow:0 5px 12px #25203b15;background:var(--u19-lilac);overflow:hidden}
+#app .u20-cover:before{content:"";position:absolute;left:0;top:8%;bottom:8%;width:13px;background:repeating-linear-gradient(to bottom,transparent 0 9px,#77758b 9px 11px,transparent 11px 20px)}
+#app .u20-cover strong{font-size:18px;line-height:1.3;overflow-wrap:anywhere;z-index:1}
+#app .u20-cover-1{background:var(--u19-pink)}#app .u20-cover-2{background:var(--u19-blue)}#app .u20-cover-3{background:var(--u19-mint)}#app .u20-cover-4{background:var(--u19-peach)}
+#app .u20-new .u20-cover:before{display:none}#app .u20-new .u20-cover{color:var(--accent);box-shadow:none;text-align:center}
+#app .u20-book small{font-size:13px;color:var(--muted)}
+#app .u13-editor.u7-full .u13-toolbar{background:var(--card)!important;border-radius:0!important;border-bottom:1px solid var(--border);justify-content:center}
+#app .u13-editor.u7-full .u13-desk{background:var(--bg)!important;padding:4px!important}
+#app .u13-editor.u7-full .u13-paper{box-shadow:none!important}
+#editor-dialog.u19-note .dialog-inner{width:min(100%,1200px)!important}
+#editor-dialog.u19-note #f-content{min-height:65dvh!important}
+@media(min-width:850px){#app .u20-library .u5-list{grid-template-columns:repeat(auto-fill,minmax(155px,205px))}}
+@media(max-width:500px){#app .u20-library .u5-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important}}
 </style></body>
 </html>
